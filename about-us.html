@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | JULIUS.INC Motors</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 0;
+            background: #070707;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #e0e0e0;
+        }
+        .content-wrapper {
+            background: #161616;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+        .announcement-bar {
+            background: #e6b800;
+            color: #111;
+            text-align: center;
+            font-size: 0.78em;
+            font-weight: 700;
+            padding: 8px 20px;
+        }
+        .announcement-bar span { margin: 0 10px; }
+        .announcement-bar a { color: #111; }
+        .top-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+            background: #0f0f0f;
+            padding: 14px 40px;
+            border-bottom: 1px solid #222;
+        }
+        .logo {
+            font-size: 1.6em;
+            font-weight: 900;
+            color: #f0e8e8;
+            text-decoration: none;
+            letter-spacing: 0.15em;
+        }
+        .name { color: #e6b800; }
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 28px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        .nav-links a {
+            color: #ccc;
+            text-decoration: none;
+            font-size: 0.9em;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover,
+        .nav-links a.active { color: #e6b800; }
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        .nav-contact-btn,
+        .nav-account-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 22px;
+            border: 1.5px solid #e6b800;
+            border-radius: 9999px;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 500;
+            text-decoration: none;
+            background: transparent;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+        .nav-account-btn {
+            background: #e6b800;
+            color: #111;
+            border-color: #e6b800;
+            font-weight: 700;
+        }
+        .nav-contact-btn:hover {
+            background: rgba(230, 184, 0, 0.15);
+            border-color: #f5d000;
+        }
+        .nav-account-btn:hover { background: #f5d000; }
+
+        /* PAGE HERO */
+        .page-hero {
+            background: linear-gradient(135deg, #1a1a1a, #0f0f0f);
+            padding: 70px 40px 50px;
+            text-align: center;
+            border-bottom: 1px solid #222;
+        }
+        .page-hero h1 {
+            margin: 0 0 12px;
+            font-size: 2.6em;
+            color: #fff;
+        }
+        .page-hero h1 span { color: #e6b800; }
+        .page-hero p {
+            margin: 0 auto;
+            max-width: 620px;
+            color: #aaa;
+            font-size: 1.05em;
+            line-height: 1.6;
+        }
+
+        /* CONTENT SECTIONS */
+        .about-content {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 50px 40px 70px;
+        }
+        .about-section {
+            margin-bottom: 50px;
+        }
+        .about-section h2 {
+            margin: 0 0 18px;
+            font-size: 1.7em;
+            color: #fff;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        .about-section h2::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 3px;
+            background: #e6b800;
+        }
+        .about-section p {
+            margin: 0 0 16px;
+            color: #bbb;
+            font-size: 1.02em;
+            line-height: 1.75;
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 22px;
+            margin-top: 25px;
+        }
+        .why-card {
+            background: #1f1f1f;
+            border: 1px solid #2a2a2a;
+            border-radius: 12px;
+            padding: 24px 22px;
+            transition: border-color 0.25s, transform 0.25s;
+        }
+        .why-card:hover {
+            border-color: #e6b800;
+            transform: translateY(-4px);
+        }
+        .why-card .icon {
+            font-size: 1.8em;
+            margin-bottom: 12px;
+        }
+        .why-card h3 {
+            margin: 0 0 8px;
+            color: #fff;
+            font-size: 1.05em;
+        }
+        .why-card p {
+            margin: 0;
+            font-size: 0.9em;
+            color: #999;
+            line-height: 1.55;
+        }
+
+        .cta-box {
+            background: linear-gradient(135deg, #1a1a1a, #222);
+            border: 1px solid #333;
+            border-radius: 14px;
+            padding: 35px 40px;
+            text-align: center;
+            margin-top: 20px;
+        }
+        .cta-box h3 {
+            margin: 0 0 10px;
+            color: #fff;
+            font-size: 1.4em;
+        }
+        .cta-box p {
+            margin: 0 0 22px;
+            color: #aaa;
+        }
+        .header-btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background: #e6b800;
+            color: #111;
+            text-decoration: none;
+            font-size: 0.95em;
+            font-weight: 700;
+            border-radius: 30px;
+            transition: background 0.2s;
+        }
+        .header-btn:hover { background: #f5d000; }
+
+        footer {
+            background: #0b0b0b;
+            border-top: 1px solid #222;
+            padding: 30px 40px;
+            text-align: center;
+        }
+        .footer-bottom {
+            margin: 0;
+            font-size: 0.8em;
+            color: #777;
+        }
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 22px;
+            list-style: none;
+            margin: 0 0 18px;
+            padding: 0;
+        }
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            font-size: 0.85em;
+        }
+        .footer-links a:hover { color: #e6b800; }
+
+        @media (max-width: 700px) {
+            .page-hero { padding: 50px 20px 40px; }
+            .page-hero h1 { font-size: 2em; }
+            .about-content { padding: 40px 20px 60px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="announcement-bar">
+        <span>🚚 Free Nationwide Delivery on Orders Above $50,000</span>
+        <span>|</span>
+        <span>10% Off Your First Purchase — Code: DRIVE10</span>
+    </div>
+
+    <div class="content-wrapper">
+        <nav class="top-nav">
+            <a href="Project.html" class="logo">JULIUS.<span class="name">INC</span> MOTORS</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="inventory.html">Inventory</a></li>
+                <li><a href="Project.html#productsSection">Financing</a></li>
+                <li><a href="index.html#productsSection">Trade-In</a></li>
+                <li><a href="about-us.html" class="active">About Us</a></li>
+            </ul>
+            <div class="nav-right">
+                <a href="inventory.html" class="nav-contact-btn">Shop Cars</a>
+                <a href="Project.html" class="nav-account-btn">Back to Home</a>
+            </div>
+        </nav>
+
+        <div class="page-hero">
+            <h1>Our <span>Story</span></h1>
+            <p>Building trust, one vehicle at a time. Discover who we are and why thousands of drivers choose JULIUS.INC Motors.</p>
+        </div>
+
+        <div class="about-content">
+
+            <!-- ABOUT US -->
+            <div class="about-section">
+                <h2>About Us</h2>
+                <p>
+                    JULIUS.INC Motors was founded with a simple but powerful belief: buying a car should be transparent, 
+                    stress-free, and genuinely exciting. We are a modern automotive dealership dedicated to helping 
+                    individuals and families find the right vehicle at the right price — whether you’re searching for 
+                    a reliable daily driver, a family SUV, or a performance electric car.
+                </p>
+                <p>
+                    From the very beginning, our focus has been on quality, honesty, and exceptional customer care. 
+                    Every vehicle in our inventory is carefully inspected, accurately described, and fairly priced. 
+                    We believe that trust is earned through consistency, and we work hard every day to deliver that 
+                    experience to every customer who walks through our doors or visits us online.
+                </p>
+                <p>
+                    Today, JULIUS.INC Motors serves customers across the country with a growing selection of new and 
+                    pre-owned vehicles, flexible financing options, and nationwide delivery. We are proud to be more 
+                    than just a car dealership — we are a partner in your journey on the road.
+                </p>
+            </div>
+
+            <!-- OUR MISSION -->
+            <div class="about-section">
+                <h2>Our Mission</h2>
+                <p>
+                    Our mission is to make quality vehicles accessible to everyone by combining competitive pricing, 
+                    transparent processes, and outstanding service. We strive to remove the traditional frustrations 
+                    of car buying and replace them with clarity, convenience, and confidence.
+                </p>
+                <p>
+                    We are committed to helping every customer drive away in a vehicle that fits their lifestyle and 
+                    budget, while providing the support and after-sales care that keeps them coming back for years to come.
+                </p>
+            </div>
+
+            <!-- OUR VISION -->
+            <div class="about-section">
+                <h2>Our Vision</h2>
+                <p>
+                    We envision JULIUS.INC Motors as the most trusted and customer-focused automotive brand in the region — 
+                    a place where innovation meets integrity. Our goal is to continuously expand our inventory, improve 
+                    our digital experience, and set new standards for what a modern car dealership should be.
+                </p>
+                <p>
+                    In the years ahead, we aim to lead the industry in customer satisfaction, sustainable mobility options, 
+                    and seamless online-to-delivery experiences, while remaining a company that people are proud to recommend 
+                    to their friends and family.
+                </p>
+            </div>
+
+            <!-- WHY CHOOSE US -->
+            <div class="about-section">
+                <h2>Why Choose Us</h2>
+                <p>
+                    Choosing the right dealership matters just as much as choosing the right car. Here’s why drivers 
+                    across the country trust JULIUS.INC Motors:
+                </p>
+
+                <div class="why-grid">
+                    <div class="why-card">
+                        <div class="icon">✅</div>
+                        <h3>Verified Inventory</h3>
+                        <p>Every vehicle is thoroughly inspected and accurately listed so you know exactly what you’re buying.</p>
+                    </div>
+                    <div class="why-card">
+                        <div class="icon">💰</div>
+                        <h3>Transparent Pricing</h3>
+                        <p>No hidden fees or last-minute surprises. What you see is what you pay.</p>
+                    </div>
+                    <div class="why-card">
+                        <div class="icon">🚚</div>
+                        <h3>Nationwide Delivery</h3>
+                        <p>We deliver your car safely to your doorstep, no matter where you are in the country.</p>
+                    </div>
+                    <div class="why-card">
+                        <div class="icon">💳</div>
+                        <h3>Flexible Financing</h3>
+                        <p>Multiple payment plans designed to fit different budgets and credit situations.</p>
+                    </div>
+                    <div class="why-card">
+                        <div class="icon">🔄</div>
+                        <h3>Easy Trade-In</h3>
+                        <p>Get a fair valuation for your current vehicle and apply the credit toward your next purchase.</p>
+                    </div>
+                    <div class="why-card">
+                        <div class="icon">🎧</div>
+                        <h3>Dedicated Support</h3>
+                        <p>Our team is available to assist you before, during, and long after your purchase.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA -->
+            <div class="cta-box">
+                <h3>Ready to Find Your Next Car?</h3>
+                <p>Browse our full inventory of verified vehicles and experience the JULIUS.INC difference.</p>
+                <a href="inventory.html" class="header-btn">View Inventory →</a>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        <ul class="footer-links">
+            <li><a href="Project.html">Home</a></li>
+            <li><a href="inventory.html">Inventory</a></li>
+            <li><a href="about-us.html">About Us</a></li>
+            <li><a href="Project.html">Contact</a></li>
+        </ul>
+        <p class="footer-bottom">© 2026 JULIUS.INC Motors. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

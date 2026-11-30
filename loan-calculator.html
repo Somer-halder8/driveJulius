@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Financing Calculator | JULIUS.INC Motors</title>
+<style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #070707; font-family: Arial, Helvetica, sans-serif; color: #e0e0e0; }
+    .content-wrapper { background: #161616; max-width: 1600px; margin: 0 auto; }
+
+    .top-nav {
+        display: flex; align-items: center; justify-content: space-between;
+        flex-wrap: wrap; gap: 20px; background: #0f0f0f; padding: 14px 40px;
+        border-bottom: 1px solid #222;
+    }
+    .logo { font-size: 1.6em; font-weight: 900; color: #f0e8e8; text-decoration: none; letter-spacing: 0.15em; }
+    .name { color: #e6b800; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 28px; list-style: none; margin: 0; padding: 0; }
+    .nav-links a { color: #ccc; text-decoration: none; font-size: 0.9em; font-weight: 500; }
+    .nav-links a:hover { color: #e6b800; }
+    .home-icon { font-size: 1.3em; color: #fff; text-decoration: none; }
+    .home-icon:hover { color: #e6b800; }
+
+    .calc-header { padding: 40px; text-align: center; }
+    .calc-header h1 { color: #fff; margin: 0 0 8px; }
+    .calc-header p { color: #999; margin: 0; }
+
+    .calc-wrap {
+        display: flex; flex-wrap: wrap; gap: 30px; padding: 0 40px 70px; max-width: 1000px; margin: 0 auto;
+    }
+    .calc-form {
+        flex: 1 1 320px; background: #1a1a1a; border: 1px solid #262626;
+        border-radius: 12px; padding: 30px;
+    }
+    .calc-form label { display: block; font-size: 0.85em; color: #ccc; margin: 16px 0 6px; }
+    .calc-form label:first-child { margin-top: 0; }
+    .calc-form input[type="number"], .calc-form input[type="range"] {
+        width: 100%; padding: 10px 12px; border-radius: 6px; border: 1px solid #333;
+        background: #111; color: #fff; font-size: 0.95em;
+    }
+    .calc-form input[type="range"] { padding: 0; }
+    .range-value { color: #e6b800; font-weight: 700; float: right; }
+
+    .calc-result {
+        flex: 1 1 280px; background: #1a1a1a; border: 1px solid #262626;
+        border-radius: 12px; padding: 30px; text-align: center;
+        display: flex; flex-direction: column; justify-content: center;
+    }
+    .calc-result .big { font-size: 2.4em; color: #e6b800; font-weight: 700; margin: 10px 0 4px; }
+    .calc-result .sub { color: #999; font-size: 0.85em; margin-bottom: 24px; }
+    .calc-breakdown { text-align: left; font-size: 0.85em; }
+    .calc-breakdown div { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #222; color: #ccc; }
+    .calc-breakdown span:last-child { color: #fff; font-weight: 600; }
+
+    .calc-note { max-width: 1000px; margin: 0 auto 60px; padding: 0 40px; color: #777; font-size: 0.8em; text-align: center; }
+
+    footer { background: #0b0b0b; border-top: 1px solid #222; padding: 25px 40px; text-align: center; color: #777; font-size: 0.85em; }
+    footer a { color: #e6b800; text-decoration: none; }
+
+    @media (max-width: 700px) {
+        .calc-wrap { padding: 0 20px 50px; }
+    }
+</style>
+</head>
+<body>
+
+<div class="content-wrapper">
+    <nav class="top-nav">
+        <a href="Project.html" class="logo">JULIUS.<span class="name">INC</span> MOTORS</a>
+        <ul class="nav-links">
+            <li><a href="Project.html">Home</a></li>
+            <li><a href="inventory.html">Inventory</a></li>
+            <li><a href="loan-calculator.html">Financing</a></li>
+            <li><a href="about-us.html">About Us</a></li>
+        </ul>
+        <a href="index.html" class="home-icon" aria-label="Home">🏠</a>
+    </nav>
+
+    <div class="calc-header">
+        <h1>Financing Calculator</h1>
+        <p>Estimate your monthly payment before you buy.</p>
+    </div>
+
+    <div class="calc-wrap">
+        <div class="calc-form">
+            <label for="carPrice">Car Price ($)</label>
+            <input type="number" id="carPrice" value="45000" min="1000" step="500">
+
+            <label for="downPayment">Down Payment: <span class="range-value" id="downPaymentLabel">$5,000</span></label>
+            <input type="range" id="downPayment" min="0" max="100000" step="500" value="5000">
+
+            <label for="loanTerm">Loan Term: <span class="range-value" id="loanTermLabel">60 months</span></label>
+            <input type="range" id="loanTerm" min="12" max="84" step="12" value="60">
+
+            <label for="interestRate">Interest Rate: <span class="range-value" id="interestRateLabel">6.5%</span></label>
+            <input type="range" id="interestRate" min="0" max="20" step="0.1" value="6.5">
+        </div>
+
+        <div class="calc-result">
+            <div class="sub">Estimated Monthly Payment</div>
+            <div class="big" id="monthlyPayment">$0</div>
+            <div class="sub">over <span id="termDisplay">60</span> months</div>
+
+            <div class="calc-breakdown">
+                <div><span>Loan Amount</span><span id="loanAmount">$0</span></div>
+                <div><span>Total Interest</span><span id="totalInterest">$0</span></div>
+                <div><span>Total Paid</span><span id="totalPaid">$0</span></div>
+            </div>
+        </div>
+    </div>
+
+    <p class="calc-note">This is an estimate for planning purposes only and is not a loan offer. Actual rates and terms depend on credit approval and lender policies. Contact us to discuss real financing options.</p>
+</div>
+
+<footer>
+    © 2026 JULIUS.INC Motors. All rights reserved. | <a href="index.html">Back to Home</a>
+</footer>
+
+<script>
+    const carPrice = document.getElementById('carPrice');
+    const downPayment = document.getElementById('downPayment');
+    const loanTerm = document.getElementById('loanTerm');
+    const interestRate = document.getElementById('interestRate');
+
+    function formatMoney(n) {
+        return "$" + n.toLocaleString(undefined, { maximumFractionDigits: 0 });
+    }
+
+    function calculate() {
+        const price = parseFloat(carPrice.value) || 0;
+        const down = parseFloat(downPayment.value) || 0;
+        const months = parseInt(loanTerm.value);
+        const annualRate = parseFloat(interestRate.value);
+        const monthlyRate = annualRate / 100 / 12;
+
+        const loanAmt = Math.max(price - down, 0);
+
+        let monthly;
+        if (monthlyRate === 0) {
+            monthly = loanAmt / months;
+        } else {
+            monthly = (loanAmt * monthlyRate) / (1 - Math.pow(1 + monthlyRate, -months));
+        }
+
+        const totalPaid = monthly * months;
+        const totalInterest = totalPaid - loanAmt;
+
+        document.getElementById('downPaymentLabel').textContent = formatMoney(down);
+        document.getElementById('loanTermLabel').textContent = months + " months";
+        document.getElementById('interestRateLabel').textContent = annualRate.toFixed(1) + "%";
+        document.getElementById('termDisplay').textContent = months;
+
+        document.getElementById('monthlyPayment').textContent = formatMoney(monthly) + "/mo";
+        document.getElementById('loanAmount').textContent = formatMoney(loanAmt);
+        document.getElementById('totalInterest').textContent = formatMoney(totalInterest);
+        document.getElementById('totalPaid').textContent = formatMoney(totalPaid);
+    }
+
+    [carPrice, downPayment, loanTerm, interestRate].forEach(el => {
+        el.addEventListener('input', calculate);
+    });
+
+    calculate();
+</script>
+
+</body>
+</html>

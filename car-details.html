@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Details | JULIUS.INC Motors</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #070707;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #e0e0e0;
+        }
+
+        .content-wrapper {
+            background: #161616;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .top-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+            background: #0f0f0f;
+            padding: 14px 40px;
+            border-bottom: 1px solid #222;
+        }
+
+        .logo {
+            font-size: 1.6em;
+            font-weight: 900;
+            color: #f0e8e8;
+            text-decoration: none;
+            letter-spacing: 0.15em;
+        }
+
+        .name {
+            color: #e6b800;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 28px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links a {
+            color: #ccc;
+            text-decoration: none;
+            font-size: 0.9em;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #e6b800;
+        }
+
+        .home-icon {
+            font-size: 1.3em;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .home-icon:hover {
+            color: #e6b800;
+        }
+
+        .breadcrumb {
+            padding: 20px 40px 0;
+            font-size: 0.85em;
+            color: #777;
+        }
+
+        .breadcrumb a {
+            color: #999;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            color: #e6b800;
+        }
+
+        .detail-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            padding: 30px 40px 60px;
+        }
+
+        .detail-image {
+            flex: 1 1 400px;
+        }
+
+        .detail-image img {
+            width: 100%;
+            height: 420px;
+            object-fit: cover;
+            border-radius: 14px;
+            border: 1px solid #262626;
+        }
+
+        .detail-info {
+            flex: 1 1 380px;
+        }
+
+        .cat-pill {
+            display: inline-block;
+            background: #1f1f1f;
+            border: 1px solid #333;
+            color: #e6b800;
+            font-size: 0.75em;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 9999px;
+            margin-bottom: 14px;
+            text-transform: capitalize;
+        }
+
+        .detail-info h1 {
+            margin: 0 0 6px;
+            color: #fff;
+            font-size: 2em;
+        }
+
+        .detail-info .tagline {
+            color: #999;
+            margin: 0 0 16px;
+            font-size: 1.05em;
+        }
+
+        .detail-stars {
+            color: #e6b800;
+            margin-bottom: 18px;
+        }
+
+        .detail-stars span {
+            color: #999;
+            font-size: 0.85em;
+        }
+
+        .detail-price {
+            margin-bottom: 24px;
+        }
+
+        .detail-price .now {
+            color: #e6b800;
+            font-size: 2em;
+            font-weight: 700;
+        }
+
+        .detail-price .old {
+            color: #777;
+            text-decoration: line-through;
+            font-size: 1.1em;
+            margin-left: 10px;
+        }
+
+        .detail-price .save {
+            display: block;
+            color: #4caf50;
+            font-size: 0.85em;
+            margin-top: 4px;
+        }
+
+        .detail-btn {
+            display: inline-block;
+            padding: 14px 36px;
+            background: #e6b800;
+            color: #111;
+            border: none;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 1em;
+            cursor: pointer;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+
+        .detail-btn:hover {
+            background: #f5d000;
+        }
+
+        .detail-btn.outline {
+            background: transparent;
+            border: 1.5px solid #e6b800;
+            color: #e6b800;
+        }
+
+        .specs-table {
+            width: 100%;
+            margin-top: 30px;
+            border-collapse: collapse;
+        }
+
+        .specs-table td {
+            padding: 10px 0;
+            border-bottom: 1px solid #222;
+            font-size: 0.9em;
+        }
+
+        .specs-table td:first-child {
+            color: #999;
+            width: 40%;
+        }
+
+        .specs-table td:last-child {
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .related-section {
+            padding: 20px 40px 60px;
+        }
+
+        .related-section h2 {
+            color: #fff;
+            margin-bottom: 20px;
+            font-size: 1.4em;
+        }
+
+        .related-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 18px;
+        }
+
+        .related-card {
+            background: #1f1f1f;
+            border: 1px solid #2a2a2a;
+            border-radius: 10px;
+            overflow: hidden;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .related-card:hover {
+            transform: translateY(-4px);
+            border-color: #e6b800;
+        }
+
+        .related-card img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+        }
+
+        .related-card .rbody {
+            padding: 12px 14px;
+        }
+
+        .related-card h4 {
+            margin: 0 0 4px;
+            color: #fff;
+            font-size: 0.95em;
+        }
+
+        .related-card p {
+            margin: 0;
+            color: #e6b800;
+            font-size: 0.85em;
+            font-weight: 700;
+        }
+
+        .not-found {
+            padding: 80px 40px;
+            text-align: center;
+            color: #999;
+        }
+
+        .not-found a {
+            color: #e6b800;
+        }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal-box {
+            background: #1a1a1a;
+            border: 1px solid #2a2a2a;
+            border-radius: 14px;
+            padding: 30px 32px;
+            width: 100%;
+            max-width: 400px;
+            position: relative;
+            margin: auto;
+        }
+
+        .modal-box h3 {
+            margin: 0 0 6px;
+            color: #fff;
+        }
+
+        .modal-box .modal-sub {
+            color: #999;
+            font-size: 0.85em;
+            margin-bottom: 20px;
+        }
+
+        .modal-box label {
+            display: block;
+            font-size: 0.8em;
+            color: #ccc;
+            margin: 14px 0 6px;
+        }
+
+        .modal-box input {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 6px;
+            border: 1px solid #333;
+            background: #111;
+            color: #fff;
+            font-size: 0.9em;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 14px;
+            right: 16px;
+            background: none;
+            border: none;
+            color: #999;
+            font-size: 1.2em;
+            cursor: pointer;
+        }
+
+        .pay-total {
+            margin-top: 18px;
+            color: #e6b800;
+            font-weight: 700;
+            font-size: 1.1em;
+        }
+
+        .pay-btn {
+            width: 100%;
+            margin-top: 18px;
+            padding: 12px 0;
+            background: #e6b800;
+            color: #111;
+            border: none;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 0.95em;
+            cursor: pointer;
+        }
+
+        .pay-btn:hover {
+            background: #f5d000;
+        }
+
+        .pay-note {
+            margin-top: 14px;
+            font-size: 0.7em;
+            color: #666;
+            text-align: center;
+        }
+
+        footer {
+            background: #0b0b0b;
+            border-top: 1px solid #222;
+            padding: 25px 40px;
+            text-align: center;
+            color: #777;
+            font-size: 0.85em;
+        }
+
+        footer a {
+            color: #e6b800;
+            text-decoration: none;
+        }
+
+        @media (max-width: 700px) {
+            .detail-wrap {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="content-wrapper">
+        <nav class="top-nav">
+            <a href="index.html" class="logo">JULIUS.<span class="name">INC</span> MOTORS</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="inventory.html">Inventory</a></li>
+                <li><a href="loan-calculator.html">Financing</a></li>
+                <li><a href="about-us.html">About Us</a></li>
+            </ul>
+            <a href="index.html" class="home-icon" aria-label="Home">🏠</a>
+        </nav>
+
+        <p class="breadcrumb"><a href="index.html">Home</a> / <a href="inventory.html">Inventory</a> / <span
+                id="breadcrumbName">Car</span></p>
+
+        <div id="detailContent"></div>
+    </div>
+
+    <footer>
+        © 2026 JULIUS.INC Motors. All rights reserved. | <a href="index.html">Back to Home</a>
+    </footer>
+
+    <div class="modal-overlay" id="checkoutModal">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeModal('checkoutModal')">✕</button>
+            <h3 id="modalCarName">Checkout</h3>
+            <p class="modal-sub">Enter your details to proceed to payment.</p>
+            <label for="buyerName">Full Name</label>
+            <input type="text" id="buyerName" placeholder="John Doe">
+            <label for="buyerEmail">Email</label>
+            <input type="email" id="buyerEmail" placeholder="you@example.com">
+            <label for="cardNumber">Card Number</label>
+            <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
+            <label for="cardExpiry">Expiry / CVV</label>
+            <div style="display:flex; gap:10px;">
+                <input type="text" id="cardExpiry" placeholder="MM/YY">
+                <input type="text" id="cardCvv" placeholder="CVV" maxlength="4">
+            </div>
+            <p class="pay-total" id="modalPrice">Total: $0</p>
+            <button class="pay-btn" onclick="submitPayment()">Pay Now</button>
+            <p class="pay-note">This is a demo form. No real payment is processed.</p>
+        </div>
+    </div>
+
+    <script>
+        const cars = {
+            "model-s": {name: "Model S", tagline: "Ultimate Performance", price: 89990, oldPrice: 105000, discount: 15, rating: 5, reviews: 128, category: "sedan", image: "image/img12.jpg", specs: {Range: "405 mi", "Top Speed": "155 mph", "0–60 mph": "3.1 sec", Seating: "5 adults", Drive: "Dual Motor AWD"}},
+            "model-3": {name: "Model 3", tagline: "Smart. Affordable. Electric.", price: 38990, oldPrice: 48000, discount: 20, rating: 5, reviews: 342, category: "sedan", image: "image/img13.jpg", specs: {Range: "272 mi", "Top Speed": "140 mph", "0–60 mph": "5.8 sec", Seating: "5 adults", Drive: "RWD"}},
+            "model-x": {name: "Model X", tagline: "Space for More", price: 94990, oldPrice: 105000, discount: 10, rating: 4, reviews: 96, category: "suv", image: "image/img14.jpg", specs: {Range: "348 mi", "Top Speed": "155 mph", "0–60 mph": "3.8 sec", Seating: "7 adults", Drive: "Dual Motor AWD"}},
+            "model-y": {name: "Model Y", tagline: "Versatile. Powerful.", price: 43990, oldPrice: 50000, discount: 12, rating: 5, reviews: 201, category: "suv", image: "image/img15.jpg", specs: {Range: "310 mi", "Top Speed": "135 mph", "0–60 mph": "4.8 sec", Seating: "5 adults", Drive: "AWD"}},
+            "cybertruck": {name: "Cybertruck", tagline: "Built for What's Next", price: 61990, oldPrice: 67500, discount: 8, rating: 4, reviews: 154, category: "truck", image: "image/img16.jpg", specs: {Range: "320 mi", "Top Speed": "112 mph", Towing: "11,000 lb", Seating: "6 adults", Drive: "Dual Motor AWD"}},
+            "roadster": {name: "Roadster", tagline: "0 to 60 in Under 2 Seconds", price: 200000, oldPrice: 210000, discount: 5, rating: 5, reviews: 47, category: "luxury", image: "image/img18.jpg", specs: {Range: "620 mi", "Top Speed": "250 mph", "0–60 mph": "1.9 sec", Seating: "4 adults", Drive: "Tri-Motor AWD"}},
+            "model-s-plaid": {name: "Model S Plaid", tagline: "Fastest Accelerating Sedan", price: 108990, oldPrice: 133000, discount: 18, rating: 5, reviews: 88, category: "luxury", image: "image/img19.jpg", specs: {Range: "396 mi", "Top Speed": "200 mph", "0–60 mph": "1.99 sec", Seating: "5 adults", Drive: "Tri-Motor AWD"}},
+            "model-3-performance": {name: "Model 3 Performance", tagline: "Track-Ready Speed", price: 53990, oldPrice: 69000, discount: 22, rating: 4, reviews: 176, category: "sedan", image: "image/img20.jpg", specs: {Range: "296 mi", "Top Speed": "162 mph", "0–60 mph": "3.1 sec", Seating: "5 adults", Drive: "Dual Motor AWD"}},
+            "semi": {name: "Semi", tagline: "Heavy-Duty Electric Hauling", price: 150000, oldPrice: 165000, discount: 9, rating: 4, reviews: 32, category: "truck", image: "image/img21.jpg", specs: {Range: "500 mi", "Top Speed": "65 mph", Towing: "80,000 lb (GVWR)", Seating: "1–2 adults", Drive: "Tri-Motor"}},
+            "model-x-plaid": {name: "Model X Plaid", tagline: "Quickest SUV Ever Built", price: 109990, oldPrice: 128000, discount: 14, rating: 5, reviews: 63, category: "suv", image: "image/img22.jpg", specs: {Range: "333 mi", "Top Speed": "163 mph", "0–60 mph": "2.5 sec", Seating: "6 adults", Drive: "Tri-Motor AWD"}},
+            "model-y-performance": {name: "Model Y Performance", tagline: "Sport-Tuned Handling", price: 52990, oldPrice: 63000, discount: 16, rating: 4, reviews: 140, category: "suv", image: "image/img23.jpg", specs: {Range: "279 mi", "Top Speed": "155 mph", "0–60 mph": "3.5 sec", Seating: "5 adults", Drive: "Dual Motor AWD"}},
+            "robotaxi": {name: "Robotaxi", tagline: "Fully Autonomous Ride", price: 30000, oldPrice: 40000, discount: 25, rating: 4, reviews: 21, category: "electric", image: "image/img24.jpg", specs: {Range: "250 mi", "Top Speed": "100 mph", Seating: "2 adults", Drive: "RWD", Autonomy: "Full Self-Driving"}},
+            "model-3-long-range": {name: "Model 3 Long Range", tagline: "Maximum Range, Dual Motor", price: 45990, oldPrice: 51500, discount: 11, rating: 5, reviews: 210, category: "budget", image: "image/img25.jpg", specs: {Range: "333 mi", "Top Speed": "145 mph", "0–60 mph": "4.2 sec", Seating: "5 adults", Drive: "Dual Motor AWD"}},
+            "model-y-long-range": {name: "Model Y Long Range", tagline: "Family-Friendly Range", price: 47990, oldPrice: 55000, discount: 13, rating: 5, reviews: 189, category: "budget", image: "image/img26.jpg", specs: {Range: "330 mi", "Top Speed": "135 mph", "0–60 mph": "4.8 sec", Seating: "5 adults", Drive: "Dual Motor AWD"}},
+            "cybertruck-cyberbeast": {name: "Cybertruck Cyberbeast", tagline: "Top-Tier Tri-Motor Power", price: 99990, oldPrice: 106500, discount: 6, rating: 4, reviews: 58, category: "truck", image: "image/img27.jpg", specs: {Range: "301 mi", "Top Speed": "130 mph", "0–60 mph": "2.6 sec", Seating: "6 adults", Drive: "Tri-Motor AWD"}},
+            "model-s-long-range": {name: "Model S Long Range", tagline: "Luxury Meets Efficiency", price: 79990, oldPrice: 96500, discount: 17, rating: 5, reviews: 102, category: "luxury", image: "image/img28.jpg", specs: {Range: "405 mi", "Top Speed": "155 mph", "0–60 mph": "3.1 sec", Seating: "5 adults", Drive: "Dual Motor AWD"}},
+            "roadster-founders-series": {name: "Roadster Founders Series", tagline: "Limited Edition Collector's Model", price: 250000, oldPrice: 260000, discount: 4, rating: 5, reviews: 12, category: "luxury", image: "image/img29.jpg", specs: {Range: "620 mi", "Top Speed": "250 mph", "0–60 mph": "1.9 sec", Seating: "4 adults", Drive: "Tri-Motor AWD"}},
+            "model-x-long-range": {name: "Model X Long Range", tagline: "Seven Seats, Full Range", price: 87990, oldPrice: 98000, discount: 10, rating: 4, reviews: 74, category: "suv", image: "image/img30.jpg", specs: {Range: "348 mi", "Top Speed": "155 mph", "0–60 mph": "3.8 sec", Seating: "7 adults", Drive: "Dual Motor AWD"}},
+            "semi-founders-series": {name: "Semi Founders Series", tagline: "First-Run Commercial Fleet", price: 180000, oldPrice: 194000, discount: 7, rating: 4, reviews: 19, category: "truck", image: "image/img31.jpg", specs: {Range: "500 mi", "Top Speed": "65 mph", Towing: "80,000 lb (GVWR)", Seating: "1–2 adults", Drive: "Tri-Motor"}},
+            "compact-runabout": {name: "Compact Runabout", tagline: "Budget-Friendly City Car", price: 25990, oldPrice: 37000, discount: 30, rating: 4, reviews: 256, category: "budget", image: "image/img32.jpg", specs: {Range: "230 mi", "Top Speed": "105 mph", "0–60 mph": "6.5 sec", Seating: "5 adults", Drive: "FWD"}}
+        };
+
+        function starString(n) {
+            return "★".repeat(n) + "☆".repeat(5 - n);
+        }
+
+        function renderCar() {
+            const params = new URLSearchParams(window.location.search);
+            const slug = params.get('car');
+            const car = cars[slug];
+            const container = document.getElementById('detailContent');
+
+            if (!car) {
+                container.innerHTML = `
+                <div class="not-found">
+                    <h2>Car not found</h2>
+                    <p>We couldn't find that listing. <a href="inventory.html">Browse the full inventory →</a></p>
+                </div>`;
+                document.getElementById('breadcrumbName').textContent = "Not Found";
+                return;
+            }
+
+            document.title = car.name + " | JULIUS.INC Motors";
+            document.getElementById('breadcrumbName').textContent = car.name;
+
+            let specsRows = '';
+            for (const [label, value] of Object.entries(car.specs)) {
+                specsRows += `<tr><td>${label}</td><td>${value}</td></tr>`;
+            }
+
+            let relatedHTML = '';
+            for (const [key, c] of Object.entries(cars)) {
+                if (c.category === car.category && key !== slug) {
+                    relatedHTML += `
+                    <a class="related-card" href="car-detail.html?car=${key}">
+                        <img src="${c.image}" alt="${c.name}">
+                        <div class="rbody">
+                            <h4>${c.name}</h4>
+                            <p>$${c.price.toLocaleString()}</p>
+                        </div>
+                    </a>`;
+                }
+            }
+
+            container.innerHTML = `
+            <div class="detail-wrap">
+                <div class="detail-image"><img src="${car.image}" alt="${car.name}"></div>
+                <div class="detail-info">
+                    <span class="cat-pill">${car.category}</span>
+                    <h1>${car.name}</h1>
+                    <p class="tagline">${car.tagline}</p>
+                    <div class="detail-stars">${starString(car.rating)} <span>(${car.reviews} reviews)</span></div>
+                    <div class="detail-price">
+                        <span class="now">$${car.price.toLocaleString()}</span>
+                        <span class="old">$${car.oldPrice.toLocaleString()}</span>
+                        <span class="save">You save $${(car.oldPrice - car.price).toLocaleString()} (${car.discount}% off)</span>
+                    </div>
+                    <button class="detail-btn" onclick="openCheckout('${car.name}', ${car.price})">Buy Now</button>
+                    <a href="loan-calculator.html" class="detail-btn outline" style="text-decoration:none; display:inline-block;">Estimate Financing</a>
+                    <table class="specs-table">${specsRows}</table>
+                </div>
+            </div>
+            <div class="related-section">
+                <h2>Similar Cars</h2>
+                <div class="related-grid">${relatedHTML || '<p style="color:#888;">No similar cars found.</p>'}</div>
+            </div>
+        `;
+        }
+
+        function openCheckout(carName, price) {
+            document.getElementById('modalCarName').textContent = "Checkout - " + carName;
+            document.getElementById('modalPrice').textContent = "Total: $" + price.toLocaleString();
+            document.getElementById('checkoutModal').classList.add('open');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('open');
+        }
+
+        function submitPayment() {
+            const name = document.getElementById('buyerName').value.trim();
+            const email = document.getElementById('buyerEmail').value.trim();
+            const card = document.getElementById('cardNumber').value.trim();
+            if (!name || !email || !card) {
+                alert("Please fill in your name, email and card number.");
+                return;
+            }
+            alert("Order placed! (Demo only - no real charge was made.)");
+            closeModal('checkoutModal');
+        }
+
+        renderCar();
+    </script>
+
+</body>
+
+</html>
